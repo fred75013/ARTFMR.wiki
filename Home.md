@@ -87,6 +87,21 @@ pourquoi vous faites un if @conversion.nil? dans le create? Ce n'est pas toujour
 ### Line product
 oubliez pas de delete ça : https://github.com/fred75013/ARTFMR/blob/86395476ab6a947d74a10a2bed3b9057c2cd7d85/app/controllers/line_products_controller.rb#L5
 
-passez cette ligne dans un before action please : https://github.com/fred75013/ARTFMR/blob/86395476ab6a947d74a10a2bed3b9057c2cd7d85/app/controllers/line_products_controller.rb#L31
+passez cette ligne dans un before action please elle est utilisée dans le destroy aussi : https://github.com/fred75013/ARTFMR/blob/86395476ab6a947d74a10a2bed3b9057c2cd7d85/app/controllers/line_products_controller.rb#L31
 
 `if @line_product.to_buy == true` ==> `if @line_product.to_buy`
+
+Je vois des price en dur dans le code à 50 c'est normal ? :
+https://github.com/fred75013/ARTFMR/blob/86395476ab6a947d74a10a2bed3b9057c2cd7d85/app/controllers/line_products_controller.rb#L34
+
+### Message controller
+
+https://github.com/fred75013/ARTFMR/blob/86395476ab6a947d74a10a2bed3b9057c2cd7d85/app/controllers/messages_controller.rb#L4
+ok pour un before action mais passez le dans une methode private et appellez juste le nom de cette métode en before action ;)
+
+### orderproducts
+
+petit before action pour cette ligne please
+```
+@order_product = OrderProduct.find(params[:id])
+```
