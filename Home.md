@@ -24,6 +24,8 @@ https://github.com/fred75013/ARTFMR/blob/86395476ab6a947d74a10a2bed3b9057c2cd7d8
 ```
 
 ```
-available_products = OrderProduct.where("? > date", :created_at, date: Date.today)
-available_products.update_all(status: "available")
+def renting_time_over?
+  available_products = OrderProduct.where("? > date", :created_at, date: Date.today)
+  available_products.update_all(status: "available")
+end
 ```
