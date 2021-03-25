@@ -83,3 +83,10 @@ même remarque dans le destroy
 https://github.com/fred75013/ARTFMR/blob/86395476ab6a947d74a10a2bed3b9057c2cd7d85/app/controllers/conversations_controller.rb#L10
 
 pourquoi vous faites un if @conversion.nil? dans le create? Ce n'est pas toujours à nil ? (je vous laisse checker pour etre sur)
+
+### Line product
+oubliez pas de delete ça : https://github.com/fred75013/ARTFMR/blob/86395476ab6a947d74a10a2bed3b9057c2cd7d85/app/controllers/line_products_controller.rb#L5
+
+passez cette ligne dans un before action please : https://github.com/fred75013/ARTFMR/blob/86395476ab6a947d74a10a2bed3b9057c2cd7d85/app/controllers/line_products_controller.rb#L31
+
+`if @line_product.to_buy == true` ==> `if @line_product.to_buy`
