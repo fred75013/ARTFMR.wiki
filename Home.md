@@ -29,3 +29,43 @@ def renting_time_over?
   available_products.update_all(status: "available")
 end
 ```
+
+```
+  # Utilisez simplement un else ici
+  def current_cart
+    if session[:cart_id]
+      cart = Cart.find_by(id: session[:cart_id])
+      if user_signed_in?
+        cart.update(user_id: current_user.id)
+      end
+      if cart.present?
+        @current_cart = cart
+      else
+        session[:cart_id] = nil
+      end
+    end
+
+    if session[:cart_id].nil?
+      @current_cart = Cart.create
+      session[:cart_id] = @current_cart.id
+    end
+  end
+```
+```
+  def current_cart
+    if session[:cart_id]
+      cart = Cart.find_by(id: session[:cart_id])
+      if user_signed_in?
+        cart.update(user_id: current_user.id)
+      end
+      if cart.present?
+        @current_cart = cart
+      else
+        session[:cart_id] = nil
+      end
+    else
+      @current_cart = Cart.create
+      session[:cart_id] = @current_cart.id
+    end
+  end
+```
