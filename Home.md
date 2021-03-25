@@ -110,3 +110,21 @@ petit before action pour cette ligne please
 https://github.com/fred75013/ARTFMR/blob/86395476ab6a947d74a10a2bed3b9057c2cd7d85/app/controllers/products_controller.rb#L45
 vous écrivez une ligne dans le edit mais elle est déjà en before action, il faut la remove please
 
+# MODELS
+
+https://github.com/fred75013/ARTFMR/blob/86395476ab6a947d74a10a2bed3b9057c2cd7d85/app/models/cart.rb#L8
+```
+  def sub_total
+    sum = 0
+    line_products.each do |line_product|
+      sum += line_product.price
+    end
+    sum
+  end
+```
+on peut refacto un peut ça :
+```
+  def sub_total
+    line_products.pluck(:price).sum
+  end
+```
