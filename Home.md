@@ -128,3 +128,5 @@ on peut refacto un peut ça :
     line_products.pluck(:price).sum
   end
 ```
+
+### Vous avez des models sans aucun validates, je pense qu'il faut les faire, au moins le minimum ;)
