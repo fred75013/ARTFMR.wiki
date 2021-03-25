@@ -105,3 +105,8 @@ petit before action pour cette ligne please
 ```
 @order_product = OrderProduct.find(params[:id])
 ```
+
+### Products controller
+https://github.com/fred75013/ARTFMR/blob/86395476ab6a947d74a10a2bed3b9057c2cd7d85/app/controllers/products_controller.rb#L45
+vous écrivez une ligne dans le edit mais elle est déjà en before action, il faut la remove please
+
