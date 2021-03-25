@@ -11,10 +11,6 @@ https://github.com/fred75013/ARTFMR/blob/86395476ab6a947d74a10a2bed3b9057c2cd7d8
 
 Ici votre méthode `renting_time_over?` est appellée partout dans le code. Ça n'est pas le bon emplacement ! Elle doit normalement être mise dans une cron task qui va tourner tous les jours à minuit par exemple mais je pense que c'est un peu trop compliqué pour vous pour le moment et vous avez pas le temps... Donc soit vous enlevez / commentez cette feature soit vous le laissez mais vous devez bien dire au jury que vous savez que ça ne se met pas du tout ici mais vous vouliez absolument sortir cette feature et que vous voulez la mettre dans une cron task à terme. Je pense que le mieux est de l'enlever mais à vous de voir ;)
 
-pour ce qui est du `current_cart` cette méthode est utilisée
-
-
-
 https://github.com/fred75013/ARTFMR/blob/86395476ab6a947d74a10a2bed3b9057c2cd7d85/app/controllers/application_controller.rb#L11
 
 Utilisez les .where c'est beaucoup plus rapide et plus adapté ici
